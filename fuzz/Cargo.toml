@@ -1,0 +1,54 @@
+[package]
+name = "bitcoin2050-zmtp-fuzz"
+version = "0.0.0"
+description = "Fuzz targets of bitcoin2050-zmtp: `cargo +nightly fuzz run <target>`."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+# The libFuzzer driver cargo-fuzz uses.
+libfuzzer-sys = "0.4"
+bitcoin2050-zmtp = { path = ".." }
+
+# A workspace of its own: fuzzing builds with nightly and sanitizers.
+[workspace]
+members = ["."]
+
+# The lints of the crate, copied: this workspace cannot inherit them.
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[[bin]]
+name = "peer_bytes"
+path = "fuzz_targets/peer_bytes.rs"
+test = false
+doc = false
+bench = false
