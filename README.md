@@ -1,5 +1,7 @@
 # bitcoin2050-zmtp
 
+[![tests](https://github.com/bitcoin-2050/zmtp/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/zmtp/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-zmtp)](https://crates.io/crates/bitcoin2050-zmtp) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-zmtp)](https://docs.rs/bitcoin2050-zmtp) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/zmtp/blob/main/LICENSE)
+
 ![bitcoin2050-zmtp hears over ZeroMQ what a Bitcoin node announces, and your program knows each new block at once.](https://bitcoin2050.org/pictures/zmtp/cover.svg)
 
 ZeroMQ is how many programs tell others that something just happened. This crate hears them, and tells them, in plain Rust and without libzmq: a Bitcoin node uses ZeroMQ to announce each new block, so your program knows at once.
